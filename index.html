@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VedVani Library — Ancient Wisdom & Modern Science</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:       #9D44C0;
+      --brand-deep:  #7a2f9a;
+      --brand-light: #f3e8ff;
+      --brand-glow:  rgba(157, 68, 192, 0.18);
+      --white:       #ffffff;
+      --ink:         #1a0a24;
+      --muted:       #6b5878;
+      --border:      #e8ddf0;
+      --surface:     #faf7fd;
+
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 14px;
+
+      --shadow-card: 0 2px 12px rgba(157,68,192,.10), 0 1px 3px rgba(0,0,0,.06);
+      --shadow-hover: 0 8px 32px rgba(157,68,192,.20), 0 2px 8px rgba(0,0,0,.08);
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Hero (Horizontal Layout) ────────────────────────── */
+    .landing-hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .landing-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% -10%, var(--brand-light) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-logo-container img {
+      width: 100px;
+      height: auto;
+      border-radius: var(--radius-sm);
+    }
+
+    .hero-text-content {
+      flex: 0 1 auto;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.1;
+      color: var(--brand);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 450px;
+      line-height: 1.5;
+    }
+
+    /* ── Content Sections ────────────────────────────────────────── */
+    .landing-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .subject-section {
+      margin-bottom: 60px;
+    }
+
+    .subject-title {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .subject-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      opacity: 0.5;
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .doc-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 22px 20px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.22s, transform 0.18s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .doc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--brand);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .doc-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+      border-color: var(--brand-light);
+    }
+
+    .doc-card:hover::before { transform: scaleX(1); }
+
+    .doc-card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .doc-card-icon i {
+      display: block;
+      width: 20px;
+      height: 20px;
+      background-color: #9D44C0;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+    }
+
+    .doc-card-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .doc-card-arrow {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--brand);
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .doc-card:hover .doc-card-arrow { opacity: 1; transform: translateX(0); }
+
+    .landing-footer {
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.73rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      opacity: 0.6;
+    }
+
+    /* ── Animations ─────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-fade-up { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-delay-1 { animation-delay: 0.1s; }
+    .anim-delay-2 { animation-delay: 0.2s; }
+
+    /* Responsive Logic */
+    /* Responsive Logic for Mobile */
+    @media (max-width: 600px) {
+      .hero-container {
+        /* KEEP side-by-side but reduce the gap */
+        flex-direction: row; 
+        gap: 15px;
+        text-align: left;
+        justify-content: flex-start;
+      }
+
+      .hero-logo-container img {
+        width: 80px; /* Scale down logo for mobile */
+      }
+
+      .hero-title {
+        font-size: 1.6rem; /* Scale down title for mobile */
+        margin-bottom: 4px;
+      }
+
+      .hero-sub {
+        font-size: 0.85rem; /* Scale down tagline */
+        line-height: 1.3;
+      }
+
+      /* Stack the document cards into a single column */
+      .doc-grid { 
+        grid-template-columns: 1fr; 
+      }
+      
+      .landing-hero { padding: 40px 20px; }
+      .landing-content { padding: 24px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="landing-hero">
+    <div class="hero-container anim-fade-up">
+      <div class="hero-logo-container">
+        <img src="logo.png" alt="VedVani Logo">
+      </div>
+
+      <div class="hero-text-content">
+        <h1 class="hero-title">VedVani Library</h1>
+        <p class="hero-sub">
+          Your portal to ancient wisdom and modern science.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="landing-content" id="main-content">
+    </main>
+
+  <!-- <footer class="landing-footer">VedVani Library &mdash; Powered by HTML5 & Vanilla JS</footer> -->
+
+  <script>
+    const DOCUMENTS = [
+      { slug: 'digestivesystem', name: 'Human Digestive System', meta: 'Science' },
+      { slug: 'massdensitymomentum', name: 'Mass, Density, and Momentum',      meta: 'Science' },
+      { slug: 'skeletalsystem', name: 'Human Skeletal System', meta: 'Science' },
+      { slug: 'respiratorysystem', name: 'Human Respiratory System', meta: 'Science' },
+      { slug: 'force', name: 'Force', meta: 'Science' },
+      { slug: 'motion', name: 'Motion', meta: 'Science' },
+      { slug: 'quadrilateral',       name: 'Quadrilateral',        meta: 'Maths' },
+      { slug: 'triangles',        name: 'Triangles',    meta: 'Maths' },
+      { slug: 'solarsystem',    name: 'Solar System',     meta: 'Astronomy' },
+
+    ];
+
+    const ICON_FILES = {
+      'Maths': 'maths.svg',
+      'Astronomy': 'astronomy.svg',
+      'Science': 'science.svg',
+      'Default': 'pdf-icon.svg'
+    };
+
+    const ARROW_ICON = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+
+    function esc(s) {
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // Grouping logic
+    const grouped = DOCUMENTS.reduce((acc, doc) => {
+      if (!acc[doc.meta]) acc[doc.meta] = [];
+      acc[doc.meta].push(doc);
+      return acc;
+    }, {});
+
+    // Rendering
+    const mainContent = document.getElementById('main-content');
+    
+    mainContent.innerHTML = Object.keys(grouped).map(subject => `
+      <section class="subject-section anim-fade-up anim-delay-2">
+        <h2 class="subject-title">${subject}</h2>
+        <div class="doc-grid">
+          ${grouped[subject].map(doc => {
+            const iconSrc = ICON_FILES[doc.meta] || ICON_FILES['Default'];
+            return `
+              <a class="doc-card" href="viewer.html?pdf=${encodeURIComponent(doc.slug)}&name=${encodeURIComponent(doc.name)}">
+                <div class="doc-card-icon">
+                  <i style="-webkit-mask-image: url('${iconSrc}'); mask-image: url('${iconSrc}');"></i>
+                </div>
+                <div>
+                  <div class="doc-card-name">${esc(doc.name)}</div>
+                </div>
+                <div class="doc-card-arrow">Open ${ARROW_ICON}</div>
+              </a>
+            `;
+          }).join('')}
+        </div>
+      </section>
+    `).join('');
+  </script>
+</body>
+</html>
